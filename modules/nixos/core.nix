@@ -17,6 +17,7 @@
     pv
     podman-compose
     nixfmt
+    rclone
   ];
 
   # Enable unfree packages
