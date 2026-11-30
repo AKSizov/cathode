@@ -64,12 +64,7 @@
     enable = true;
     efiSupport = false;
     enableCryptodisk = true;
-    devices = [
-      "/dev/disk/by-id/ata-TOSHIBA_HDWE140_385ZK78FF58D"
-      "/dev/disk/by-id/ata-TOSHIBA_HDWE140_385ZK78HF58D"
-      "/dev/disk/by-id/ata-TOSHIBA_HDWE140_3857K9T6F58D"
-      "/dev/disk/by-id/ata-TOSHIBA_HDWE140_385EK7G8F58D"
-    ];
+    # disko generates boot.loader.grub.devices from the EF02 partitions
   };
 
   # No sleep states on a server.
