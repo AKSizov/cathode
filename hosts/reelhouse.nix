@@ -70,11 +70,15 @@
     efiSysMountPoint = "/boot";
     canTouchEfiVariables = false;
   };
+  # This host's BIOS does not expose EDD to Linux, so grub-install cannot map
+  # disks to (hdN) during a rebuild. GRUB core images are already installed in
+  # every EF02 partition; grub.cfg and initrd secrets still get updated.
+  # After replacing a disk, install GRUB on it from GRML rescue manually.
   boot.loader.grub = {
     enable = true;
     efiSupport = false;
     enableCryptodisk = true;
-    # disko generates boot.loader.grub.devices from the EF02 partitions
+    devices = lib.mkForce [ "nodev" ];
   };
 
   # No sleep states on a server.
