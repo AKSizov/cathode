@@ -64,8 +64,7 @@
   };
   boot.loader.grub = {
     enable = true;
-    efiSupport = true;
-    efiInstallAsRemovable = true;
+    efiSupport = false;
     enableCryptodisk = true;
     extraConfig = ''
       serial --unit=0 --speed=115200
