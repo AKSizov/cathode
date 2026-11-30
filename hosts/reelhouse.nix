@@ -42,6 +42,12 @@
   };
   boot.initrd.systemd.network = {
     enable = true;
+    networks."05-eth0" = {
+      matchConfig.Name = "eth0";
+      address = [ "95.211.42.27/27" ];
+      routes = [ { Gateway = "95.211.42.30"; } ];
+      linkConfig.RequiredForOnline = "routable";
+    };
     networks."10-eno0" = {
       matchConfig.Name = "eno0";
       address = [ "95.211.42.27/27" ];
