@@ -28,6 +28,10 @@
   networking.interfaces.eno0.ipv4.addresses = [ { address = "95.211.42.27"; prefixLength = 27; } ];
   networking.defaultGateway = "95.211.42.30";
 
+  # For rootless podman
+  boot.kernel.sysctl."net.ipv4.ip_unprivileged_port_start" = 80;
+  networking.firewall.enable = false;
+
   # Remote LUKS unlock: systemd initrd SSH on the same address.
   boot.initrd.network = {
     enable = true;
