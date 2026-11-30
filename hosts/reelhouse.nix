@@ -53,17 +53,12 @@
   # mdadm must be assembled before the LUKS unlock prompt.
   boot.swraid.enable = true;
 
-  # Removable EFI boot, same pattern as grassblock.
-  boot.loader.systemd-boot.enable = false;
+  # systemd-boot writes straight to the unencrypted ESP (RAID1 /boot/efi).
+  # GRUB cannot install on this host: it probes the LUKS root and demands cryptodisk.
+  boot.loader.systemd-boot.enable = lib.mkForce true;
   boot.loader.efi = {
     efiSysMountPoint = "/boot/efi";
     canTouchEfiVariables = false;
-  };
-  boot.loader.grub = {
-    enable = true;
-    efiSupport = true;
-    device = "nodev";
-    efiInstallAsRemovable = true;
   };
 
   # No sleep states on a server.
