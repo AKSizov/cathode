@@ -61,6 +61,7 @@
 
   # The NIC driver must be in initrd or remote unlock has no interface.
   boot.initrd.availableKernelModules = [ "e1000e" ];
+  boot.initrd.kernelModules = [ "e1000e" ];
 
   # BIOS/legacy firmware on this host: install i386-pc GRUB to every disk's
   # EF02 partition. /boot stays unencrypted so no console passphrase is needed.
