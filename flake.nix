@@ -42,6 +42,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Disk layout + FDE for reelhouse
+    disko = {
+      url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake/beta";
       inputs = {
@@ -66,6 +72,7 @@
         m1n1x = mkHost "aarch64-linux" ./hosts/m1n1x.nix;
         closetcard = mkHost "x86_64-linux" ./hosts/closetcard.nix;
         grassblock = mkHost "aarch64-linux" ./hosts/grassblock.nix;
+        reelhouse = mkHost "x86_64-linux" ./hosts/reelhouse.nix;
         foundry = mkHost "x86_64-linux" ./hosts/foundry.nix;
         wyse1 = mkHost "x86_64-linux" ./hosts/wyse1.nix;
       };
