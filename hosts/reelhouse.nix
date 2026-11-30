@@ -65,8 +65,6 @@
 
   # BIOS/legacy firmware on this host: install i386-pc GRUB to every disk's
   # EF02 partition. /boot stays unencrypted so no console passphrase is needed.
-  # Also install an EFI fallback and serial console for IPMI SOL visibility.
-  boot.kernelParams = [ "console=ttyS0,115200n8" ];
   boot.loader.systemd-boot.enable = lib.mkForce false;
   boot.loader.efi = {
     efiSysMountPoint = "/boot";
@@ -76,11 +74,6 @@
     enable = true;
     efiSupport = false;
     enableCryptodisk = true;
-    extraConfig = ''
-      serial --unit=0 --speed=115200
-      terminal_input serial
-      terminal_output serial
-    '';
     # disko generates boot.loader.grub.devices from the EF02 partitions
   };
 
