@@ -25,10 +25,8 @@
 
   # Static address assigned by the provider. Do not change it.
   networking.useDHCP = false;
-  networking.interfaces.eno0 = {
-    ipv4.addresses = [ { address = "95.211.42.27"; prefixLength = 27; } ];
-    ipv4.routes = [ { destination = "0.0.0.0/0"; via = "95.211.42.30"; } ];
-  };
+  networking.interfaces.eno0.ipv4.addresses = [ { address = "95.211.42.27"; prefixLength = 27; } ];
+  networking.defaultGateway = "95.211.42.30";
 
   # Remote LUKS unlock: systemd initrd SSH on the same address.
   boot.initrd.network = {
