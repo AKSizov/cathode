@@ -11,17 +11,17 @@
   networking.hostName = "reelhouse";
   system.stateVersion = lib.mkDefault "26.05";
 
-  # Headless box: undo the desktop defaults in core.nix.
-  hardware.bluetooth.enable = false;
-  hardware.graphics.enable = false;
-  networking.networkmanager.enable = false;
-  services.devmon.enable = false;
-  services.gvfs.enable = false;
-  services.udisks2.enable = false;
-  services.hardware.bolt.enable = false;
+  # Headless box: mkForce the desktop defaults in core.nix (they are plain values).
+  hardware.bluetooth.enable = lib.mkForce false;
+  hardware.graphics.enable = lib.mkForce false;
+  networking.networkmanager.enable = lib.mkForce false;
+  services.devmon.enable = lib.mkForce false;
+  services.gvfs.enable = lib.mkForce false;
+  services.udisks2.enable = lib.mkForce false;
+  services.hardware.bolt.enable = lib.mkForce false;
 
   # No TPM on this host.
-  boot.initrd.systemd.tpm2.enable = false;
+  boot.initrd.systemd.tpm2.enable = lib.mkForce false;
 
   # Static address assigned by the provider. Do not change it.
   networking.useDHCP = false;
