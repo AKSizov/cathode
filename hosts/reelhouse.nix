@@ -53,8 +53,8 @@
   # mdadm must be assembled before the LUKS unlock prompt.
   boot.swraid.enable = true;
 
-  # GRUB can target a removable ESP on mdadm; cryptodisk support is required
-  # because the root lives inside LUKS.
+  # BIOS/legacy firmware on this host: install i386-pc GRUB to every disk's
+  # EF02 partition. /boot stays unencrypted so no console passphrase is needed.
   boot.loader.systemd-boot.enable = lib.mkForce false;
   boot.loader.efi = {
     efiSysMountPoint = "/boot";
@@ -62,10 +62,14 @@
   };
   boot.loader.grub = {
     enable = true;
-    efiSupport = true;
-    efiInstallAsRemovable = true;
+    efiSupport = false;
     enableCryptodisk = true;
-    device = "nodev";
+    devices = [
+      "/dev/disk/by-id/ata-TOSHIBA_HDWE140_385ZK78FF58D"
+      "/dev/disk/by-id/ata-TOSHIBA_HDWE140_385ZK78HF58D"
+      "/dev/disk/by-id/ata-TOSHIBA_HDWE140_3857K9T6F58D"
+      "/dev/disk/by-id/ata-TOSHIBA_HDWE140_385EK7G8F58D"
+    ];
   };
 
   # No sleep states on a server.

@@ -18,6 +18,10 @@ in
       content = {
         type = "gpt";
         partitions = {
+          bios = {
+            size = "1M";
+            type = "EF02"; # BIOS boot partition — this host boots legacy, not UEFI
+          };
           ESP = {
             size = "512M";
             type = "EF00";
