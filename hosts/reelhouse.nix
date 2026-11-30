@@ -53,12 +53,19 @@
   # mdadm must be assembled before the LUKS unlock prompt.
   boot.swraid.enable = true;
 
-  # systemd-boot writes straight to the unencrypted ESP (RAID1 /boot/efi).
-  # GRUB cannot install on this host: it probes the LUKS root and demands cryptodisk.
-  boot.loader.systemd-boot.enable = lib.mkForce true;
+  # GRUB can target a removable ESP on mdadm; cryptodisk support is required
+  # because the root lives inside LUKS.
+  boot.loader.systemd-boot.enable = lib.mkForce false;
   boot.loader.efi = {
     efiSysMountPoint = "/boot/efi";
     canTouchEfiVariables = false;
+  };
+  boot.loader.grub = {
+    enable = true;
+    efiSupport = true;
+    efiInstallAsRemovable = true;
+    enableCryptodisk = true;
+    device = "nodev";
   };
 
   # No sleep states on a server.
