@@ -23,8 +23,34 @@
   # No TPM on this host.
   boot.initrd.systemd.tpm2.enable = false;
 
-  # Address/gateway come from SeedHost; keep DHCP until the live box is checked.
-  networking.useDHCP = true;
+  # Static address assigned by the provider. Do not change it.
+  networking.useDHCP = false;
+  networking.interfaces.eno0 = {
+    ipv4.addresses = [ { address = "95.211.42.27"; prefixLength = 27; } ];
+    ipv4.routes = [ { destination = "0.0.0.0/0"; via = "95.211.42.30"; } ];
+  };
+
+  # Remote LUKS unlock: systemd initrd SSH on the same address.
+  boot.initrd.network = {
+    enable = true;
+    ssh = {
+      enable = true;
+      hostKeys = [ "/etc/secrets/initrd/ssh_host_ed25519_key" ];
+      authorizedKeys = [
+        ''command="systemctl default" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIENaV7GRpmpDbLOYGyFmX/na3HGivP6NLz27bA6eCfH2 kiera''
+        ''command="systemctl default" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILXVw3wVX8kWLfkgAhbr8OmfS/vOeI87WqKGZFCG9TkK hiwired''
+      ];
+    };
+  };
+  boot.initrd.systemd.network = {
+    enable = true;
+    networks."10-eno0" = {
+      matchConfig.Name = "eno0";
+      address = [ "95.211.42.27/27" ];
+      routes = [ { Gateway = "95.211.42.30"; } ];
+      linkConfig.RequiredForOnline = "routable";
+    };
+  };
 
   # mdadm must be assembled before the LUKS unlock prompt.
   boot.swraid.enable = true;

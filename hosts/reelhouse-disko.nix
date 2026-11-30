@@ -1,13 +1,10 @@
 { lib, ... }:
 let
-  # TODO: replace with real /dev/disk/by-id names from the live box:
-  #   ls -l /dev/disk/by-id/ | grep -E 'ata|SATA|nvme'
-  # Never use /dev/sdX — those can reorder between boots.
   diskIds = [
-    "/dev/disk/by-id/REPLACE_DISK_1"
-    "/dev/disk/by-id/REPLACE_DISK_2"
-    "/dev/disk/by-id/REPLACE_DISK_3"
-    "/dev/disk/by-id/REPLACE_DISK_4"
+    "/dev/disk/by-id/ata-TOSHIBA_HDWE140_385ZK78FF58D"
+    "/dev/disk/by-id/ata-TOSHIBA_HDWE140_385ZK78HF58D"
+    "/dev/disk/by-id/ata-TOSHIBA_HDWE140_3857K9T6F58D"
+    "/dev/disk/by-id/ata-TOSHIBA_HDWE140_385EK7G8F58D"
   ];
 
   mountOpts = [ "noatime" "compress=zstd:3" "space_cache=v2" ];
