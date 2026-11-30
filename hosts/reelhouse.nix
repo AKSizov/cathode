@@ -59,6 +59,9 @@
   # mdadm must be assembled before the LUKS unlock prompt.
   boot.swraid.enable = true;
 
+  # The NIC driver must be in initrd or remote unlock has no interface.
+  boot.initrd.availableKernelModules = [ "e1000e" ];
+
   # BIOS/legacy firmware on this host: install i386-pc GRUB to every disk's
   # EF02 partition. /boot stays unencrypted so no console passphrase is needed.
   # Also install an EFI fallback and serial console for IPMI SOL visibility.
