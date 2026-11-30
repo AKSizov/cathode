@@ -57,7 +57,7 @@
   # because the root lives inside LUKS.
   boot.loader.systemd-boot.enable = lib.mkForce false;
   boot.loader.efi = {
-    efiSysMountPoint = "/boot/efi";
+    efiSysMountPoint = "/boot";
     canTouchEfiVariables = false;
   };
   boot.loader.grub = {
