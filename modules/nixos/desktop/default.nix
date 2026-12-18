@@ -26,8 +26,7 @@
   ];
 
   # Tap Tab -> Tab, hold Tab -> Super. tap-hold-press resolves on the next
-  # keypress, so Super+key chords don't wait out the timeout. f24 is the
-  # documented no-op wrapper for Linux tap-hold key-repeat quirks.
+  # keypress, so Super+key chords don't wait out the timeout.
   # Config is inline: the NixOS module generates and checks it at build time.
   services.kanata = {
     enable = true;
@@ -36,7 +35,7 @@
       config = ''
         (defsrc tab)
         (deflayer base
-          (multi f24 (tap-hold-press 0 200 tab lmet))
+          (tap-hold-press 0 200 tab lmet)
         )
       '';
     };
