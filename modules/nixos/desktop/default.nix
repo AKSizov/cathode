@@ -25,15 +25,19 @@
     "/share/xdg-desktop-portal"
   ];
 
-  # Key remapping: Tab becomes Super when held
-  services.keyd = {
+  # Tap Tab -> Tab, hold Tab -> Super. tap-hold-press resolves on the next
+  # keypress, so Super+key chords don't wait out the timeout. f24 is the
+  # documented no-op wrapper for Linux tap-hold key-repeat quirks.
+  # Config is inline: the NixOS module generates and checks it at build time.
+  services.kanata = {
     enable = true;
     keyboards.default = {
-      ids = [ "*" ];
-      extraConfig = ''
-        [main]
-        # overload(modifier_layer, tap_action)
-        tab = overload(meta, tab)
+      extraDefCfg = "process-unmapped-keys yes";
+      config = ''
+        (defsrc tab)
+        (deflayer base
+          (multi f24 (tap-hold-press 0 200 tab lmet))
+        )
       '';
     };
   };
